@@ -844,9 +844,3 @@ body.pdf-viewer-page { position: fixed; inset: 0; width: 100%; overflow: hidden;
 .visitor-count { margin-left: 6px; color: #64748b; font-variant-numeric: tabular-nums; }
 .visitor-count[hidden] { display: none; }
 .save-prompt-name { margin: 0 0 16px; color: #94a3b8; font-size: 13px; word-break: break-all; }
-
-
-/* 헤더 오른쪽 위 북마크 생성 아이콘 (탭 영역 44px) */
-.header-bm { position: absolute; top: -8px; right: -6px; width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid #26364b; border-radius: 10px; background: #111c2c; color: #93c5fd; cursor: pointer; }
-.header-bm:hover, .header-bm:focus-visible { background: #1d2c44; color: #fff; border-color: #3b82f6; outline: none; }
-.header-bm:active { background: #203047; }

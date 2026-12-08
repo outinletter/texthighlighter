@@ -45,22 +45,6 @@ function canRun(){return (sel.size>0 || bmEnabled) && pdfBytes!==null;}
 function updRun(){document.getElementById('runBtn').className='action-btn run-btn'+(canRun()?' active':'');}
 function handleBtn(){if(done)dlPDF();else runHL();}
 
-// 헤더 오른쪽 위 북마크 아이콘: 북마크 생성(Badge Only + Create)으로 바로 실행
-function quickBookmark(){
-  if(pdfBytes===null){
-    setStatus('error','Load a flight package PDF first.');
-    document.getElementById('uploadArea').scrollIntoView({behavior:'smooth',block:'center'});
-    return;
-  }
-  const bmMode=document.querySelector('input[name="engineMode"][value="bookmarks"]');
-  const bmCreate=document.querySelector('input[name="bookmarkPolicy"][value="generate"]');
-  if(!bmMode.checked){bmMode.checked=true;bmMode.dispatchEvent(new Event('change',{bubbles:true}));}
-  if(!bmCreate.checked){bmCreate.checked=true;bmCreate.dispatchEvent(new Event('change',{bubbles:true}));}
-  done=false; updRun();
-  runHL();
-}
-document.addEventListener('DOMContentLoaded',()=>document.getElementById('quickBookmarkBtn')?.addEventListener('click',quickBookmark));
-
 function invalidateResult() {
   done = false;
   updRun();
