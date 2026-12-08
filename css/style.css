@@ -849,3 +849,11 @@ body.pdf-viewer-page { position: fixed; inset: 0; width: 100%; overflow: hidden;
 .visitor-count { margin-left: 6px; color: #64748b; font-variant-numeric: tabular-nums; }
 .visitor-count[hidden] { display: none; }
 .save-prompt-name { margin: 0 0 16px; color: #94a3b8; font-size: 13px; word-break: break-all; }
+
+/* Published apps: one row of icons spanning the footer width (wraps to two rows on narrow screens). */
+.app-showcase { display: grid; width: 100%; max-width: 1100px; grid-template-columns: repeat(14, minmax(0, 1fr)); gap: clamp(6px, 1.4vw, 14px); }
+.app-showcase a { display: block; border-radius: 22.37%; -webkit-tap-highlight-color: transparent; }
+.app-showcase a:hover, .app-showcase a:focus-visible { transform: translateY(-2px); outline: 2px solid #7dd3fc; outline-offset: 2px; }
+.app-showcase img { display: block; width: 100%; height: auto; aspect-ratio: 1; border-radius: 22.37%; background: #0f172a; }
+@media (max-width: 700px) { .app-showcase { grid-template-columns: repeat(7, minmax(0, 1fr)); } }
+@media (prefers-reduced-motion: reduce) { .app-showcase a { transition: none; } .app-showcase a:hover { transform: none; } }
