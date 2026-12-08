@@ -203,23 +203,50 @@ const FIR_GREETINGS = {
   LF: 'Bonjour / Au revoir', LN: 'Bonjour / Au revoir', ED: 'Guten Tag / Auf Wiederhoeren', ET: 'Guten Tag / Auf Wiederhoeren',
   EH: 'Goedendag / Tot ziens', EB: 'Goedendag / Tot ziens', EL: 'Moien / Addi', EK: 'Goddag / Farvel', EN: 'Hei / Ha det',
   ES: 'Hej / Hej da', EF: 'Hei / Nakemiin', EE: 'Tere / Head aega', EV: 'Sveiki / Uz redzesanos', EY: 'Labas / Viso gero',
-  EP: 'Dzien dobry / Do widzenia', EG: 'Hello / Goodbye', EI: 'Dia duit / Slan', BI: 'Halo / Bless', BG: 'Aluu / Aasakkut',
+  EP: 'Dzien dobry / Do widzenia', BI: 'Halo / Bless', BG: 'Aluu / Aasakkut',
   PH: 'Aloha / Aloha', MM: 'Hola / Adios', MP: 'Hola / Adios', MR: 'Hola / Adios', MG: 'Hola / Adios', MH: 'Hola / Adios',
   MN: 'Hola / Adios', MS: 'Hola / Adios', MU: 'Hola / Adios', MD: 'Hola / Adios', TJ: 'Hola / Adios', MK: 'Hello / Goodbye',
   SB: 'Ola / Tchau', SA: 'Hola / Chau', SC: 'Hola / Adios', SK: 'Hola / Adios', SE: 'Hola / Adios', SP: 'Hola / Adios',
   SL: 'Hola / Adios', SG: 'Hola / Adios', SU: 'Hola / Adios', SV: 'Hola / Adios', HE: 'Marhaba / Ma\'a salama',
   DA: 'Marhaba / Ma\'a salama', GM: 'Marhaba / Ma\'a salama', DT: 'Marhaba / Ma\'a salama', HL: 'Marhaba / Ma\'a salama',
   DN: 'Hello / Goodbye', HK: 'Jambo / Kwaheri', HT: 'Jambo / Kwaheri', HU: 'Hello / Goodbye', HA: 'Selam / Dehna hun',
-  FA: 'Hello / Goodbye', GO: 'Bonjour / Au revoir', DG: 'Hello / Goodbye', NZ: 'Kia ora / Haere ra', NF: 'Bula / Moce'
+  FA: 'Hello / Goodbye', GO: 'Bonjour / Au revoir', DG: 'Hello / Goodbye', NF: 'Bula / Moce'
 };
-const FIR_GREETING_REGIONS = { K: 'Hello / Goodbye', C: 'Hello / Goodbye', Y: "G'day / Goodbye", U: 'Zdravstvuyte / Do svidaniya', Z: 'Ni hao / Zaijian' };
+const FIR_GREETING_REGIONS = { U: 'Zdravstvuyte / Do svidaniya', Z: 'Ni hao / Zaijian' };
 
 const FIR_GREETING_KO = {"Annyeonghaseyo": "안녕하세요", "Annyeonghi gaseyo": "안녕히 가세요", "Annyeonghi gyeseyo": "안녕히 계세요", "Konnichiwa": "곤니치와", "Sayonara": "사요나라", "Ni hao": "니하오", "Zaijian": "짜이찌엔", "Sain baina uu": "사인 바이노", "Bayartai": "바야르태", "Kumusta": "쿠무스타", "Paalam": "파알람", "Sawasdee": "사와디", "Laa gon": "라 껀", "Xin chao": "씬 짜오", "Tam biet": "땀 비엣", "Suostei": "쑤어스데이", "Lea hoy": "리어 허이", "Sabaidee": "사바이디", "Mingalaba": "밍글라바", "Pyan ya ding ma": "뺀 야 딩 마", "Helo": "헬로", "Selamat tinggal": "슬라맛 띵갈", "Hello": "헬로", "Goodbye": "굿바이", "Selamat datang": "슬라맛 다땅", "Halo": "할로", "Sampai jumpa": "삼파이 줌파", "Nomoshkar": "노모스카르", "Bida": "비다", "Namaste": "나마스테", "Alvida": "알비다", "Ayubowan": "아유보완", "Gihin enam": "기힌 에남", "Pheri bhetaula": "페리 베타울라", "Kuzuzangpo": "쿠주장포", "Assalaamu alaikum": "아살라무 알라이쿰", "Nuvaane": "누바네", "Assalam o alaikum": "아살람 오 알라이쿰", "Khuda hafiz": "쿠다 하피즈", "Salaam": "살람", "Salem": "살렘", "Sau bol": "사우 볼", "Salam": "살람", "Sau bolunuz": "사우 볼루누즈", "Salom": "살롬", "Xayr": "하이르", "Barev": "바레브", "Tstesutyun": "쯔테수툰", "Gamarjoba": "가마르조바", "Nakhvamdis": "나흐밤디스", "Sag ol": "사그 올", "Zdravstvuyte": "즈드라스트부이쩨", "Do svidaniya": "다 스비다니야", "Vitayu": "비타유", "Do pobachennya": "도 포바첸냐", "Khodahafez": "호다하페즈", "Marhaba": "마르하바", "Ma'a salama": "마아 살라마", "Shalom": "샬롬", "Merhaba": "메르하바", "Hosca kalin": "호슈차 칼른", "Yia sou": "야 수", "Antio": "안디오", "Zdraveyte": "즈드라베이테", "Dovizhdane": "도비즈다네", "Buna ziua": "부나 지우아", "La revedere": "라 레베데레", "Jo napot": "요 나포트", "Viszontlatasra": "비손틀라터슈러", "Dobry den": "도브리 덴", "Nashledanou": "나슬레다노우", "Dovidenia": "도비제니아", "Gruss Gott": "그루스 고트", "Auf Wiedersehen": "아우프 비더제엔", "Gruezi": "그뤼에치", "Uf Wiederluege": "우프 비더루에게", "Buongiorno": "부온조르노", "Arrivederci": "아리베데르치", "Dobar dan": "도바르 단", "Dovidenja": "도비젠야", "Dober dan": "도베르 단", "Nasvidenje": "나스비덴예", "Dovidjenja": "도비젠야", "Dobar den": "도바르 덴", "Dovidenuvanje": "도비두바네", "Pershendetje": "페르셴데티에", "Mirupafshim": "미루파프심", "Bongu": "본주", "Ciao": "차오", "Ola": "올라", "Adeus": "아데우스", "Hola": "올라", "Adios": "아디오스", "Bonjour": "봉쥐르", "Au revoir": "오 르부아르", "Guten Tag": "구텐 탁", "Goedendag": "후던닥", "Tot ziens": "토트 진스", "Moien": "모이엔", "Addi": "아디", "Goddag": "고닥", "Farvel": "파르벨", "Hei": "헤이", "Ha det": "하 데", "Hej": "헤이", "Hej da": "헤이 다", "Nakemiin": "나케미인", "Tere": "테레", "Head aega": "헤아드 아에가", "Sveiki": "스베이키", "Uz redzesanos": "우즈 레제사노스", "Labas": "라바스", "Viso gero": "비소 게로", "Dzien dobry": "젠 도브리", "Do widzenia": "도 비젠야", "Dia duit": "디아 귓", "Slan": "슬란", "Bless": "블레스", "Aluu": "알루", "Aasakkut": "아사쿳", "Aloha": "알로하", "Tchau": "차우", "Chau": "차우", "Jambo": "잠보", "Kwaheri": "콰헤리", "Selam": "셀람", "Dehna hun": "데나 훈", "Kia ora": "키아 오라", "Haere ra": "하에레 라", "Bula": "불라", "Moce": "모테", "G'day": "가데이", "Auf Wiederhoeren": "아우프 비더회렌"};
-/** [hello, goodbye] lines in the FIR country's language, each followed by its Korean pronunciation. */
+const FIR_ENGLISH_GREETINGS = new Set(['Hello', 'Goodbye', "G'day"]);
+
+/**
+ * One "good day"-level greeting (the neutral phrase used when handing off to the next ATC)
+ * in the FIR country's language, followed by its Korean pronunciation.
+ * English-speaking FIRs get none: they already use "Good day".
+ */
 function firGreeting(firCode) {
   const code = String(firCode || '').toUpperCase();
   const phrase = FIR_GREETINGS[code.slice(0, 2)] || FIR_GREETING_REGIONS[code.slice(0, 1)] || '';
-  return phrase ? phrase.split(' / ').map(word => FIR_GREETING_KO[word] ? `${word} (${FIR_GREETING_KO[word]})` : word) : [];
+  const word = phrase.split(' / ')[0];
+  if (!word || FIR_ENGLISH_GREETINGS.has(word)) return [];
+  return [FIR_GREETING_KO[word] ? `${word} (${FIR_GREETING_KO[word]})` : word];
+}
+
+/** "FIR ENTRY α+HH:MMZ" label (α = alpha margin instead of "~"). */
+function firEntryLabel(time) {
+  return `FIR ENTRY α+${time}`;
+}
+
+/** Draw one right-aligned badge line; renders via canvas when the text has Hangul or α. */
+async function drawRightBadgeLine(pdfLibDoc, libPage, text, centerY, font) {
+  const image = await renderBadgeTextImage(pdfLibDoc, text);
+  const safeText = image ? text : text.replace(/α/g, 'a');
+  return drawDutyTimeStyleBadge(libPage, {
+    text: safeText,
+    image,
+    x: image ? libPage.getWidth() - BADGE_STYLE.rightMargin - BADGE_STYLE.padH - image.width
+             : getRightAlignedBadgeX(libPage, safeText, font),
+    centerY,
+    font
+  });
 }
 
 function firEntryTime(etdZulu, eet) {
@@ -295,7 +322,7 @@ function drawDutyTimeStyleBadge(libPage, options) {
 
 /** Standard PDF fonts lack Hangul, so lines with Korean are rendered by the browser into a PNG. */
 async function renderBadgeTextImage(pdfLibDoc, text, fontSize = BADGE_STYLE.fontSize, textColor = BADGE_STYLE.textColor) {
-  if (typeof document === 'undefined' || !/[\uAC00-\uD7A3]/.test(text)) return null;
+  if (typeof document === 'undefined' || !/[\uAC00-\uD7A3\u03B1]/.test(text)) return null;
   try {
     const scale = 4, canvas = document.createElement('canvas'), ctx = canvas.getContext('2d');
     const font = `700 ${fontSize * scale}px "Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Nanum Gothic",sans-serif`;
@@ -792,6 +819,51 @@ async function extractMetadata(pdfJsDoc, getPageData = createPdfPageCache(pdfJsD
   } catch (err) {
     console.warn("Metadata extraction failed: ", err);
   }
+}
+
+/**
+ * "BUSINESS 22/23 ECONOMY 228/254" style boarded/capacity pairs -> "PAX LOAD  BIZ 96% / ECO 90%".
+ * Returns { text, line } with the badge anchored to the last line that holds a class count.
+ */
+const PAX_CLASS_LABELS = { FIRST: 'FIRST', PRESTIGE: 'PRE', BUSINESS: 'BIZ', ECONOMY: 'ECO' };
+function paxLoadFromText(text) {
+  const re = /\b(FIRST|PRESTIGE|BUSINESS|ECONOMY)\b\s*[:=]?\s*(\d{1,3})\s*\/\s*(\d{1,3})\b/gi;
+  const parts = [];
+  let m;
+  while ((m = re.exec(text)) !== null) {
+    const booked = Number(m[2]), seats = Number(m[3]);
+    if (!seats || booked > seats) continue;
+    parts.push(`${PAX_CLASS_LABELS[m[1].toUpperCase()]} ${Math.round(booked / seats * 100)}%`);
+  }
+  return parts;
+}
+
+function detectPassengerLoad(lines) {
+  const parts = [];
+  let lastLine = null;
+  for (const line of lines) {
+    const found = paxLoadFromText(line.text);
+    if (!found.length) continue;
+    parts.push(...found);
+    lastLine = line;
+  }
+  return parts.length ? { text: `PAX LOAD  ${parts.join(' / ')}`, line: lastLine } : null;
+}
+
+/** "AT NYMPH" / "AT 57N30" single waypoint mentions -> their CFP elapsed time (not already a FROM..TO range). */
+function singleWaypointTimes(text, wptTimeMap, detectedAirports, tripElapsedTime, estimatedWpts = new Set()) {
+  if (/FROM\s+[A-Z0-9]{2,10}(?:\(\d{2}:\d{2}\))?\s+TO\s+[A-Z0-9]{2,10}/i.test(text)) return [];
+  const times = [];
+  const re = /\bAT\s+([A-Z0-9]{2,10})\b/gi;
+  let m;
+  while ((m = re.exec(text)) !== null) {
+    const wpt = m[1].toUpperCase();
+    let time = wptTimeMap.get(wpt) || '';
+    if (!time && detectedAirports?.[0] && wpt === detectedAirports[0].toUpperCase()) time = '00.00';
+    if (!time && detectedAirports?.[1] && wpt === detectedAirports[1].toUpperCase()) time = tripElapsedTime || '';
+    if (time) times.push(`${estimatedWpts.has(wpt) ? '~' : ''}${time}`);
+  }
+  return [...new Set(times)].length ? [[...new Set(times)].join(' / ')] : [];
 }
 
 /** Map CFP waypoint names to elapsed times, including split and climb rows. */
@@ -2386,11 +2458,10 @@ async function runHL(){
           const eraFir = roles.has('ERA') && etdZulu && airportName
             ? firCodeForAirport(airportMatch, Object.keys(firEetMap)) : '';
           if (eraFir) {
-            const entryLines = [`${[...roles].join('/')} ${airportName.toUpperCase()}`, `FIR ENTRY ~${firEntryTime(etdZulu, firEetMap[eraFir])}`];
-            entryLines.forEach((text, index) => drawDutyTimeStyleBadge(libPage, {
-              text, x: getRightAlignedBadgeX(libPage, text, boldFont),
-              centerY: srcMidY - index * BADGE_STYLE.fontSize * sy * 1.2, font: boldFont
-            }));
+            const entryLines = [`${[...roles].join('/')} ${airportName.toUpperCase()}`, firEntryLabel(firEntryTime(etdZulu, firEetMap[eraFir]))];
+            for (const [index, text] of entryLines.entries()) {
+              await drawRightBadgeLine(pdfLibDoc, libPage, text, srcMidY - index * BADGE_STYLE.fontSize * sy * 1.2, boldFont);
+            }
             totalHits++;
             continue;
           }
@@ -2454,7 +2525,7 @@ async function runHL(){
           const eet = firEetMap[sub.code];
           if (eet) {
             const timeValue = firEntryTime(etdZulu, eet);
-            const timeBadgeLines = [`FIR ENTRY ~${timeValue}`, ...firGreeting(sub.code)];
+            const timeBadgeLines = [firEntryLabel(timeValue), ...firGreeting(sub.code)];
             const pi = sub.pageIdx;
             if (!firScaleCache[pi]) {
               const { viewport: vp } = await getPageData(pi + 1);
@@ -2511,11 +2582,9 @@ async function runHL(){
           const titleLine = regionLines.find(line => /\b[A-Z]\s*\d{4}\s*\/\s*\d{2}\b/.test(line.text));
           if (!titleLine) continue;
           const srcFS = Math.abs(titleLine.parts[0].item.transform[3]) || 10;
-          const text = `FIR ENTRY ~${firEntryTime(etdZulu, firEetMap[owner.code])}`;
-          drawDutyTimeStyleBadge(libPage, {
-            text, x: getRightAlignedBadgeX(libPage, text, boldFont),
-            centerY: titleLine.y * sy + srcFS * sy * SOURCE_TEXT_CENTER_RATIO, font: boldFont
-          });
+          const text = firEntryLabel(firEntryTime(etdZulu, firEetMap[owner.code]));
+          await drawRightBadgeLine(pdfLibDoc, libPage, text,
+            titleLine.y * sy + srcFS * sy * SOURCE_TEXT_CENTER_RATIO, boldFont);
           totalHits++;
         }
       }
@@ -2535,8 +2604,17 @@ async function runHL(){
       const sx = lw / vp.width;
       const sy = lh / vp.height;
       const expectedBadges = [];
-    
+      const loadFactor = detectPassengerLoad(lines);
+      if (loadFactor) {
+        const srcFS = Math.abs(loadFactor.line.parts[0].item.transform[3]) || 10;
+        expectedBadges.push({ text: loadFactor.text, centerY: loadFactor.line.y * sy + srcFS * sy * SOURCE_TEXT_CENTER_RATIO, size: BADGE_STYLE.fontSize });
+      }
+
       for (const line of lines) {
+        for (const single of singleWaypointTimes(line.text, wptTimeMap, detectedAirports, tripElapsedTime, estimatedWpts)) {
+          const srcFS = Math.abs(line.parts[0].item.transform[3]) || 10;
+          expectedBadges.push({ text: single, centerY: line.y * sy + srcFS * sy * SOURCE_TEXT_CENTER_RATIO, size: BADGE_STYLE.fontSize });
+        }
         let match;
         expectedRegex.lastIndex = 0;
         while ((match = expectedRegex.exec(line.text)) !== null) {

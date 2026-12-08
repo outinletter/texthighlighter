@@ -140,6 +140,25 @@ function disconnectPageObservers() {
   currentPageObserver = null;
 }
 
+/** Transparent, selectable text over the canvas so the processed PDF's text can be selected and copied. */
+async function addPdfTextLayer(data, canvas) {
+  if (typeof pdfjsLib.renderTextLayer !== 'function' || data.canvas !== canvas) return;
+  const layer = document.createElement('div');
+  layer.className = 'pdf-text-layer';
+  const viewport = data.page.getViewport({ scale: viewerScale });
+  layer.style.width = `${Math.floor(data.baseViewport.width * viewerScale)}px`;
+  layer.style.height = `${Math.floor(data.baseViewport.height * viewerScale)}px`;
+  data.element.appendChild(layer);
+  try {
+    const textContent = await data.page.getTextContent();
+    if (data.canvas !== canvas) { layer.remove(); return; }
+    await pdfjsLib.renderTextLayer({ textContent, container: layer, viewport, textDivs: [] }).promise;
+  } catch (error) {
+    layer.remove();
+    console.warn('Text layer unavailable for page', data.pageNumber, error);
+  }
+}
+
 async function renderPdfPage(pageNumber) {
   const data = viewerPages[pageNumber - 1];
   if (!data || data.canvas) return;
@@ -159,6 +178,7 @@ async function renderPdfPage(pageNumber) {
   data.renderTask = task;
   try {
     await task.promise;
+    await addPdfTextLayer(data, canvas);
   } catch (error) {
     if (error.name !== 'RenderingCancelledException') setViewerMessage(`Could not render page ${pageNumber}: ${error.message}`);
     if (data.canvas === canvas) {
