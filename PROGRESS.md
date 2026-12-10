@@ -21,9 +21,13 @@ _최초 생성: 2026-11-26 (자동 수집 정보 기반)_
 - [ ] 페이지가 나뉜 REFILE PDF에서 배지(+9,000 lbs) 확인 — js/pdf-engine.js
 
 ## 주의사항 / 결정된 사항
+- 웹(`js/`, `src/`) 로직을 바꾸면 `ios/TextHighlighter/PDFEngine.swift`에도 같은 변경을 수동 반영하고 `tests/native-pdf-engine.swift`로 검증한다. `.github/workflows/ios.yml`이 푸시 시 이를 자동 검사한다.
+- iOS 빌드는 푸시된 커밋 기준으로 `scripts/ios-build.sh`를 쓴다.
+- iOS 앱은 SwiftUI/PDFKit 네이티브 구현. WebKit·웹 자산 번들링을 다시 도입하지 않는다.
 - pdf-engine.js 수정 시 index.html·sw.js의 ?v= 와 CACHE_NAME을 올려야 클라이언트에 반영됨
 
 ## 최근 세션 로그
 <!-- 최신이 위로. 형식: YYYY-MM-DD — 한 일 / 남은 일 -->
+- 2026-12-10 — 웹 하단에 배포 앱 4개 추가(ThreatBrief·PilotNote·CrewClocks·LiteRec) / 없음
 - 2026-11-26 — REFILE 배지 페이지 분리 대응 / 실기 확인 남음
 - 2026-11-26 — PROGRESS.md 생성
