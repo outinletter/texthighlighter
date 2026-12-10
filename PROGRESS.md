@@ -28,6 +28,7 @@ _최초 생성: 2026-11-26 (자동 수집 정보 기반)_
 
 ## 최근 세션 로그
 <!-- 최신이 위로. 형식: YYYY-MM-DD — 한 일 / 남은 일 -->
+- 2026-12-11 — 조종사용 앱 3개(SkyAtlas·ThreatBrief·CrewClocks)를 웹 상단으로 이동 / 없음
 - 2026-12-10 — 웹 하단에 배포 앱 4개 추가(ThreatBrief·PilotNote·CrewClocks·LiteRec) / 없음
 - 2026-11-26 — REFILE 배지 페이지 분리 대응 / 실기 확인 남음
 - 2026-11-26 — PROGRESS.md 생성
