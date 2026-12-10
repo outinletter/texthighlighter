@@ -1,4 +1,4 @@
-const CACHE_NAME = 'notam-highlighter-v109';
+const CACHE_NAME = 'notam-highlighter-v110';
 const ASSETS = [
   './', './index.html', './manifest.webmanifest', './notamhighlighter.png',
   './pdf-viewer.html', './pdf-viewer', './js/processed-pdf-store.js?v=3',

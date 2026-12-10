@@ -221,7 +221,7 @@
         const closeButton = document.getElementById('appInfoClose');
         let opener = null;
         const close = () => { modal.hidden = true; opener?.focus(); };
-        document.querySelectorAll('.app-showcase').forEach(nav => nav.addEventListener('click', event => {
+        document.querySelectorAll('.app-showcase:not(.app-showcase-top)').forEach(nav => nav.addEventListener('click', event => {
           const link = event.target.closest('a[data-app-id]');
           if (!link) return;
           event.preventDefault();
