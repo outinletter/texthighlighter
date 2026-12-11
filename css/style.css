@@ -860,6 +860,21 @@ body.pdf-viewer-page { position: fixed; inset: 0; width: 100%; overflow: hidden;
 
 .app-showcase-top { justify-content: center; gap: 24px; padding-bottom: 0; }
 .app-showcase-top a { flex-basis: 80px; }
+/* Wide screens: the pilot apps move into the left margin as a vertical column. */
+@media (min-width: 860px) {
+  .app { position: relative; }
+  .app-showcase-top { position: absolute; top: 0; right: calc(100% + 16px); width: 80px; flex-direction: column; overflow: visible; padding: 0; gap: 16px; }
+  .app-showcase-top a { flex: 0 0 auto; }
+}
+.pwa-banner { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border: 1px solid #2563eb; border-radius: 14px; background: #111c33; color: #e2e8f0; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+.pwa-banner:hover, .pwa-banner:active { background: #16264a; }
+.pwa-banner:focus-visible { outline: 2px solid #7dd3fc; outline-offset: 2px; }
+.pwa-banner img { flex: 0 0 auto; width: 48px; height: 48px; border-radius: 22.37%; }
+.pwa-banner-text { display: flex; flex: 1; min-width: 0; flex-direction: column; gap: 3px; word-break: keep-all; }
+.pwa-banner-text strong { font-size: 14px; }
+.pwa-banner-text > span { color: #cbd5e1; font-size: 13px; }
+.pwa-banner-text small { color: #94a3b8; font-size: 11px; }
+.pwa-banner-cta { display: flex; flex: 0 0 auto; min-width: 56px; min-height: 44px; align-items: center; justify-content: center; border-radius: 10px; background: #2563eb; color: #fff; font-size: 13px; font-weight: 600; }
 
 .app-info-dialog { max-width: 360px; }
 .app-info-head { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
