@@ -254,17 +254,14 @@
         modal.addEventListener('click', event => { if (event.target === modal) close(); });
         document.addEventListener('keydown', event => { if (event.key === 'Escape' && !modal.hidden) close(); });
       })();
-      // 홈 화면 앱(standalone)에서는 배너 링크가 앱 안 브라우저로 열리므로 기본 브라우저로 넘긴다
+      // 홈 화면 앱(standalone) Android에서는 배너 링크를 기본 브라우저로 넘긴다. iOS는 x-safari- 주소를 열지 못해 일반 링크(target=_blank)로 둔다
       (() => {
         const banner = document.querySelector('.pwa-banner');
         const standalone = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
         if (!banner || !standalone) return;
         banner.addEventListener('click', event => {
           const url = new URL(banner.href);
-          if (/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent) && 'ontouchend' in document) {
-            event.preventDefault();
-            location.href = 'x-safari-' + url.href;
-          } else if (/Android/.test(navigator.userAgent)) {
+          if (/Android/.test(navigator.userAgent)) {
             event.preventDefault();
             location.href = `intent://${url.host}${url.pathname}#Intent;scheme=https;end`;
           }
