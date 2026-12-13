@@ -325,7 +325,7 @@ async function renderBadgeTextImage(pdfLibDoc, text, fontSize = BADGE_STYLE.font
   if (typeof document === 'undefined' || !/[\uAC00-\uD7A3\u03B1]/.test(text)) return null;
   try {
     const scale = 4, canvas = document.createElement('canvas'), ctx = canvas.getContext('2d');
-    const font = `400 ${fontSize * scale}px "Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Nanum Gothic",sans-serif`;
+    const font = `400 ${fontSize * scale}px Helvetica,Arial,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Nanum Gothic",sans-serif`;
     ctx.font = font;
     const width = Math.ceil(ctx.measureText(text).width), height = Math.ceil(fontSize * 1.15 * scale);
     canvas.width = width; canvas.height = height;

@@ -28,6 +28,7 @@ _최초 생성: 2026-11-26 (자동 수집 정보 기반)_
 
 ## 최근 세션 로그
 <!-- 최신이 위로. 형식: YYYY-MM-DD — 한 일 / 남은 일 -->
+- 2026-12-13 — 배지 글꼴 통일: 캔버스로 그리는 배지(FIR ENTRY α 등)도 공항 이름 배지와 같은 Helvetica 일반체로, 한글만 한글 글꼴로 대체 / 실기 확인
 - 2026-12-13 — PDF 리더 배너: iOS 홈 화면 앱에서 x-safari- 주소가 '유효하지 않은 주소'로 떠서 iOS 분기 제거, 일반 링크(target=_blank)로 열기. Android intent는 유지 / 실기 확인
 - 2026-12-13 — 상단 SkyAtlas Pilot 아이콘을 'SkyAtlas Web'으로 바꾸고 링크를 웹 버전(outinletter.github.io/skyatlas-web/)으로, 새 창(target=_blank)에서 열기 / 실기 확인
 - 2026-12-13 — PDF 리더 배너 문구 '브라우저에서 홈 화면에 추가', 홈 화면 앱에서 누르면 기본 브라우저로 열기(iOS는 x-safari-, Android는 intent) / 실기 확인
