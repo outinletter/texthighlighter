@@ -868,6 +868,16 @@ function singleWaypointTimes(text, wptTimeMap, detectedAirports, tripElapsedTime
   return [...new Set(times)].length ? [[...new Set(times)].join(' / ')] : [];
 }
 
+/** FOD time minus ALTN time and 130% of the 30-minute final reserve, as "HOLD TIME HH:MM". */
+function fodHoldBadge(cfpText) {
+  const fod = /\bFOD\s+\d{3,5}\s+(\d{2})\.(\d{2})\b/i.exec(cfpText);
+  const altn = /\bALTN\/[A-Z]{3,4}\s+\d{3,5}\s+(\d{2})\.(\d{2})\b/i.exec(cfpText);
+  if (!fod || !altn) return null;
+  const hold = (+fod[1] * 60 + +fod[2]) - (+altn[1] * 60 + +altn[2]) - Math.round(30 * 1.3);
+  const abs = Math.abs(hold);
+  return `HOLD TIME ${hold < 0 ? '-' : ''}${String(Math.floor(abs / 60)).padStart(2, '0')}:${String(abs % 60).padStart(2, '0')}`;
+}
+
 /** Map CFP waypoint names to elapsed times, including split and climb rows. */
 function buildWptTimeMap(fullPdfText) {
   const wptTimeMap = new Map();
@@ -1980,6 +1990,22 @@ async function runHL(){
               totalHits++;
             }
           }
+        }
+      }
+
+      // FOD 줄 오른쪽: FOD 시간 - ALTN 시간 - FINAL RES 30분 x 130%
+      const holdText = fodHoldBadge(cfpFullSectionText);
+      if (holdText) {
+        const fodItem = cfpItems.find(item => /^\s*FOD\b/i.test(cleanAndDecodeItem(item.str, cfpOffset)));
+        if (fodItem) {
+          const fodMidY = fodItem.transform[5] + (Math.abs(fodItem.transform[3]) || 10) * SOURCE_TEXT_CENTER_RATIO;
+          drawDutyTimeStyleBadge(cfpLibPage, {
+            text: holdText,
+            x: getRightAlignedBadgeX(cfpLibPage, holdText, boldFont),
+            centerY: fodMidY * cfpSy,
+            font: boldFont
+          });
+          totalHits++;
         }
       }
 

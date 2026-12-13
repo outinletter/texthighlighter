@@ -66,6 +66,13 @@ enum FlightRules {
         }
         return nil
     }
+    /// FOD time minus ALTN time and 130% of the 30-minute final reserve.
+    static func holdBadge(_ cfp: String) -> String? {
+        guard let fod = capture(#"\bFOD\s+\d{3,5}\s+(\d{2}\.\d{2})\b"#, cfp).flatMap(minutes),
+              let altn = capture(#"\bALTN/[A-Z]{3,4}\s+\d{3,5}\s+(\d{2}\.\d{2})\b"#, cfp).flatMap(minutes) else { return nil }
+        let hold = fod - altn - Int((30 * 1.3).rounded())
+        return "HOLD TIME " + (hold < 0 ? "-" : "") + time(abs(hold))
+    }
     static func arrivalDay(_ etd: String, _ eta: String, _ trip: String) -> String? {
         guard let start = minutes(etd), let end = minutes(eta), let duration = minutes(trip),
               start < 1440, end < 1440, (start + duration) % 1440 == end else { return nil }
@@ -324,6 +331,8 @@ enum PDFEngine {
             }
             if line.page == sectionStarts["CFP PLAN"], FlightRules.contains(#"\b2ND\b"#, line.text),
                let trip = FlightRules.capture(#"\bTRIP\s+\d{3,5}\s+(\d{2}\.\d{2})\b"#, cfp), let text = FlightRules.dutyBadge(trip) { badge(text, line) }
+            if line.page == sectionStarts["CFP PLAN"], FlightRules.contains(#"^\s*FOD\b"#, line.text),
+               let text = FlightRules.holdBadge(cfp) { badge(text, line) }
             if line.page == sectionStarts["DISPATCH RELEASE INFORMATION"], FlightRules.contains(#"DISPATCH\s+NOTES"#, line.text),
                let fuel = FlightRules.capture(#"\bDISC\s+(\d{3,5}\s+\d{2}\.\d{2})\b"#, cfp) { badge("DISC FUEL INFO  " + fuel, line) }
             if line.page >= notamStart || (line.page >= weatherStart && line.page < notamStart) {

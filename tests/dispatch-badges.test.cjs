@@ -16,6 +16,11 @@ assert.equal(detected.line.text, 'ECONOMY 228/254');
 assert.equal(context.detectPassengerLoad([{ text: 'no pax here' }]), null);
 assert.equal(context.paxLoadFromText('ECONOMY 300/254').length, 0, 'Over capacity is not a load factor');
 
+// FOD hold time: FOD - ALTN - 30min x 130%
+assert.equal(context.fodHoldBadge('FOD 12345 02.07\nALTN/RKTU 0063 00.24 0108 0105'), 'HOLD TIME 01:04');
+assert.equal(context.fodHoldBadge('FOD 12345 01.00\nALTN/RKTU 0063 00.24'), 'HOLD TIME -00:03');
+assert.equal(context.fodHoldBadge('FOD 12345 02.07'), null);
+
 // Single waypoint times
 const map = new Map([['NYMPH', '04.20'], ['57N30', '03.55']]);
 assert.equal(JSON.stringify(context.singleWaypointTimes('AT NYMPH (SR8)', map, [], '')), JSON.stringify(['04.20']));

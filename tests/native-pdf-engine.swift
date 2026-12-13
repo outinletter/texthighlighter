@@ -41,6 +41,8 @@ struct NativePDFEngineTests {
         check(FlightRules.dutyBadge("07.30") == "REST TIME 05:00 (02:30)", "Duty two thirds")
         check(FlightRules.dutyBadge("11.30") == "REST TIME 05:45", "Duty half boundary")
         check(FlightRules.dutyBadge("12.60") == nil, "Invalid minutes rejected")
+        check(FlightRules.holdBadge("FOD 12345 02.07\nALTN/RKTU 0063 00.24 0108 0105") == "HOLD TIME 01:04", "FOD hold time")
+        check(FlightRules.holdBadge("FOD 12345 01.00\nALTN/RKTU 0063 00.24") == "HOLD TIME -00:03", "Negative FOD hold time")
         check(FlightRules.isWeather("-SHRA"), "Combined weather code")
         check(!FlightRules.isWeather("TRACK"), "Ordinary word not weather")
         check(FlightRules.contains(FlightRules.wordPattern("RA"), "RA RAMP"), "Whole word positive")
