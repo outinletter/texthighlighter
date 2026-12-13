@@ -278,7 +278,7 @@ enum PDFEngine {
         func badge(_ text: String, _ line: Line) {
             guard let page = document.page(at: line.page) else { return }
             let pageBounds = page.bounds(for: .cropBox)
-            let font = PlatformFont.boldSystemFont(ofSize: 9)
+            let font = PlatformFont.systemFont(ofSize: 8)
             let width = min((text as NSString).size(withAttributes: [.font: font]).width + 10, pageBounds.width - 28)
             var box = CGRect(x: pageBounds.maxX - width - 14, y: line.bounds.midY - 8, width: width, height: 16)
             let obstacles = lines.filter { $0.page == line.page }.map(\.bounds) + (badgeBoxes[line.page] ?? [])

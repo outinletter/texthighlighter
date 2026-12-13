@@ -10,7 +10,7 @@ const BOOKMARK_TOP_MARGIN = 72;
 
 // 모든 배지(badge) 텍스트의 공통 스타일 설정 (단일 소스)
 const BADGE_STYLE = {
-  fontSize: 9,
+  fontSize: 8,
   bgColor: [0.88, 0.90, 0.93],
   textColor: [0.15, 0.20, 0.25],
   bgOpacity: 0.75,
@@ -325,7 +325,7 @@ async function renderBadgeTextImage(pdfLibDoc, text, fontSize = BADGE_STYLE.font
   if (typeof document === 'undefined' || !/[\uAC00-\uD7A3\u03B1]/.test(text)) return null;
   try {
     const scale = 4, canvas = document.createElement('canvas'), ctx = canvas.getContext('2d');
-    const font = `700 ${fontSize * scale}px "Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Nanum Gothic",sans-serif`;
+    const font = `400 ${fontSize * scale}px "Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Nanum Gothic",sans-serif`;
     ctx.font = font;
     const width = Math.ceil(ctx.measureText(text).width), height = Math.ceil(fontSize * 1.15 * scale);
     canvas.width = width; canvas.height = height;
@@ -1055,7 +1055,7 @@ async function runHL(){
       }));
     }
     const stdFont = await pdfLibDoc.embedFont(PDFLib.StandardFonts.Courier);
-    const boldFont = await pdfLibDoc.embedFont(PDFLib.StandardFonts.HelveticaBold);
+    const boldFont = await pdfLibDoc.embedFont(PDFLib.StandardFonts.Helvetica);
 
     const BOOKMARK_PATTERNS=[
       {label:'CFP PLAN',pattern:/CFP\s+PLAN/i},
