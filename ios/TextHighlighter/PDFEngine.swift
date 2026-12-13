@@ -331,6 +331,10 @@ enum PDFEngine {
                     let field = tag == "DEP" ? "ETD" : "ETA"
                     if let time = FlightRules.capture("\\b" + field + #"\s+[A-Z]{3,4}\s+(\d{4})Z"#, cfp) { badge(field + " " + time + "Z", line) }
                 }
+                if line.page >= weatherStart, line.page < notamStart, let airport = FlightRules.capture(#"\[\s*ALTN\s*\]\s*([A-Z]{3,4})\b"#, line.text),
+                   let name = FlightRules.capture("\\b" + airport + #"\s*/\s*[A-Z]{3}\s*/\s*([^,\n]+)"#, line.text) {
+                    badge("ALTN " + name.trimmingCharacters(in: .whitespaces).uppercased(), line)
+                }
                 if line.page < notamStart, let airport = FlightRules.capture(#"\[\s*ERA\s*\]\s*([A-Z]{4})\b"#, line.text),
                    let name = FlightRules.capture("\\b" + airport + #"\s*/\s*[A-Z]{3}\s*/\s*([^,\n]+)"#, line.text),
                    case let matches = firTimes.keys.filter({ $0.prefix(2) == airport.prefix(2) }), matches.count == 1,

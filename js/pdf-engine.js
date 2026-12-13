@@ -733,7 +733,9 @@ async function extractFirstTagAirports(pdfJsDoc, startPageIdx, endPageIdxExclusi
         if (m) {
           const lineMaxX = Math.max(...line.parts.map(p => p.item.transform[4] + (p.item.width || 0)));
           const lineFS = Math.abs(line.parts[0].item.transform[3]) || 10;
-          found[tag] = { code: m[1].toUpperCase(), pageIdx: pi, y: line.y, maxX: lineMaxX, fontSize: lineFS };
+          const detailMatch = line.text.match(new RegExp('\\b' + m[1] + '\\s*\\/\\s*[A-Z]{3}\\s*\\/\\s*([^,]+)(?:,\\s*([^,]+))?', 'i'));
+          const airportName = detailMatch ? (detailMatch[2] || detailMatch[1]).trim() : '';
+          found[tag] = { code: m[1].toUpperCase(), airportName, pageIdx: pi, y: line.y, maxX: lineMaxX, fontSize: lineFS };
         }
       }
     }
@@ -741,7 +743,7 @@ async function extractFirstTagAirports(pdfJsDoc, startPageIdx, endPageIdxExclusi
 
   const ordered = [];
   for (const tag of tags) {
-    if (found[tag]) ordered.push({ tag, code: found[tag].code, pageIdx: found[tag].pageIdx, y: found[tag].y, maxX: found[tag].maxX, fontSize: found[tag].fontSize });
+    if (found[tag]) ordered.push({ tag, code: found[tag].code, airportName: found[tag].airportName, pageIdx: found[tag].pageIdx, y: found[tag].y, maxX: found[tag].maxX, fontSize: found[tag].fontSize });
   }
   return ordered;
 }
@@ -2396,7 +2398,7 @@ async function runHL(){
       const depCode = detectedAirports.length >= 1 ? detectedAirports[0].toUpperCase() : null;
       const arrCode = detectedAirports.length >= 2 ? detectedAirports[1].toUpperCase() : null;
       const package2AirportNames = new Map(
-        notam2SubAirports
+        [...notam1SubAirports.filter(item => item.tag === 'ALTN'), ...notam2SubAirports]
           .filter(item => item.airportName)
           .map(item => [item.code.toUpperCase(), item.airportName])
       );
