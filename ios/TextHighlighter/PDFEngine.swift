@@ -306,6 +306,7 @@ enum PDFEngine {
             let loads = lines.filter { dispatchPages.contains($0.page) }.map { ($0, FlightRules.paxLoad($0.text)) }.filter { !$0.1.isEmpty }
             if let last = loads.last { badge("PAX LOAD  " + loads.flatMap(\.1).joined(separator: " / "), last.0) }
         }
+        let restOnFod = FlightRules.holdBadge(cfp) != nil && lines.contains { $0.page == sectionStarts["CFP PLAN"] && FlightRules.contains(#"^\s*FOD\b"#, $0.text) }
         for (index, line) in lines.enumerated() where !fullyExcluded.contains(index) {
             if !options.badgesOnly {
                 let weather = line.page >= weatherStart && line.page < notamStart
@@ -329,10 +330,14 @@ enum PDFEngine {
                     }
                 }
             }
-            if line.page == sectionStarts["CFP PLAN"], FlightRules.contains(#"\b2ND\b"#, line.text),
+            if !restOnFod, line.page == sectionStarts["CFP PLAN"], FlightRules.contains(#"\b2ND\b"#, line.text),
                let trip = FlightRules.capture(#"\bTRIP\s+\d{3,5}\s+(\d{2}\.\d{2})\b"#, cfp), let text = FlightRules.dutyBadge(trip) { badge(text, line) }
             if line.page == sectionStarts["CFP PLAN"], FlightRules.contains(#"^\s*FOD\b"#, line.text),
-               let text = FlightRules.holdBadge(cfp) { badge(text, line) }
+               let text = FlightRules.holdBadge(cfp) {
+                badge(text, line)
+                // REST TIME goes right below HOLD TIME.
+                if let trip = FlightRules.capture(#"\bTRIP\s+\d{3,5}\s+(\d{2}\.\d{2})\b"#, cfp), let rest = FlightRules.dutyBadge(trip) { badge(rest, line) }
+            }
             if line.page == sectionStarts["DISPATCH RELEASE INFORMATION"], FlightRules.contains(#"DISPATCH\s+NOTES"#, line.text),
                let fuel = FlightRules.capture(#"\bDISC\s+(\d{3,5}\s+\d{2}\.\d{2})\b"#, cfp) { badge("DISC FUEL INFO  " + fuel, line) }
             if line.page >= notamStart || (line.page >= weatherStart && line.page < notamStart) {

@@ -1940,6 +1940,24 @@ async function runHL(){
         estimatedWpts.add('W145');
       }
       
+      // FOD 줄 오른쪽: FOD 시간 - ALTN 시간 - FINAL RES 30분 x 130%
+      let holdMidY = null;
+      const holdText = fodHoldBadge(cfpFullSectionText);
+      if (holdText) {
+        const fodItem = cfpItems.find(item => /^\s*FOD\b/i.test(cleanAndDecodeItem(item.str, cfpOffset)));
+        if (fodItem) {
+          const fodMidY = fodItem.transform[5] + (Math.abs(fodItem.transform[3]) || 10) * SOURCE_TEXT_CENTER_RATIO;
+          drawDutyTimeStyleBadge(cfpLibPage, {
+            text: holdText,
+            x: getRightAlignedBadgeX(cfpLibPage, holdText, boldFont),
+            centerY: fodMidY * cfpSy,
+            font: boldFont
+          });
+          holdMidY = fodMidY;
+          totalHits++;
+        }
+      }
+
       // =========================================================================
       // TRIP 시간 계산 (DUTY TIME 오버레이) - 첫 페이지 기준
       // =========================================================================
@@ -1976,36 +1994,22 @@ async function runHL(){
               break;
             }
           }
-          if (secondLineY !== null) {
-            const srcMidY = secondLineY + secondLineFS * SOURCE_TEXT_CENTER_RATIO;
+          // HOLD TIME 배지가 있으면 그 아래에, 없으면 2ND 줄에 표시
+          if (holdMidY !== null || secondLineY !== null) {
+            const srcMidY = holdMidY !== null ? holdMidY : secondLineY + secondLineFS * SOURCE_TEXT_CENTER_RATIO;
+            const firstRow = holdMidY !== null ? 1 : 0;
 
             for (let badgeIndex = 0; badgeIndex < formattedCalcTexts.length; badgeIndex++) {
               const text = formattedCalcTexts[badgeIndex];
               drawDutyTimeStyleBadge(cfpLibPage, {
                 text,
                 x: getRightAlignedBadgeX(cfpLibPage, text, boldFont),
-                centerY: srcMidY * cfpSy - badgeIndex * BADGE_STYLE.fontSize * 1.8,
+                centerY: srcMidY * cfpSy - (badgeIndex + firstRow) * BADGE_STYLE.fontSize * 1.8,
                 font: boldFont
               });
               totalHits++;
             }
           }
-        }
-      }
-
-      // FOD 줄 오른쪽: FOD 시간 - ALTN 시간 - FINAL RES 30분 x 130%
-      const holdText = fodHoldBadge(cfpFullSectionText);
-      if (holdText) {
-        const fodItem = cfpItems.find(item => /^\s*FOD\b/i.test(cleanAndDecodeItem(item.str, cfpOffset)));
-        if (fodItem) {
-          const fodMidY = fodItem.transform[5] + (Math.abs(fodItem.transform[3]) || 10) * SOURCE_TEXT_CENTER_RATIO;
-          drawDutyTimeStyleBadge(cfpLibPage, {
-            text: holdText,
-            x: getRightAlignedBadgeX(cfpLibPage, holdText, boldFont),
-            centerY: fodMidY * cfpSy,
-            font: boldFont
-          });
-          totalHits++;
         }
       }
 
