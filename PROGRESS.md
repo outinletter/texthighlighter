@@ -28,6 +28,7 @@ _최초 생성: 2026-11-26 (자동 수집 정보 기반)_
 
 ## 최근 세션 로그
 <!-- 최신이 위로. 형식: YYYY-MM-DD — 한 일 / 남은 일 -->
+- 2026-12-13 — 오프라인 pdf.worker 로드 실패 원인: 같은 도메인(outinletter.github.io)의 PDF Reader 서비스 워커가 다른 앱 캐시를 지움. sw.js는 자기 캐시(notam-highlighter-*)만 지우도록 수정 / pdfreader sw.js도 같은 수정 필요
 - 2026-12-13 — CFP FOD 줄 오른쪽에 HOLD TIME 배지(FOD 시간 - ALTN 시간 - FINAL RES 30분x130%) 웹·iOS 추가 / 실제 PDF·iOS 빌드 확인
 - 2026-12-13 — WEATHER BRIEFING에서 ALTN 공항 이름 배지 추가(웹: NOTAM 1 [ALTN] 이름을 TAF 줄 이름 배지로, iOS: 날씨 섹션 [ALTN] 줄에 'ALTN 이름' 배지) / 실제 PDF·iOS 빌드 확인
 - 2026-12-11 — 상단 PDF 리더(웹앱) 배너 추가, 조종사 앱 3개는 왼쪽 세로 배치(860px 미만은 가로) / 폰 실기 확인
