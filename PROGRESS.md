@@ -28,6 +28,7 @@ _최초 생성: 2026-11-26 (자동 수집 정보 기반)_
 
 ## 최근 세션 로그
 <!-- 최신이 위로. 형식: YYYY-MM-DD — 한 일 / 남은 일 -->
+- 2026-12-13 — 상단 SkyAtlas Pilot 아이콘을 'SkyAtlas Web'으로 바꾸고 링크를 웹 버전(outinletter.github.io/skyatlas-web/)으로, 새 창(target=_blank)에서 열기 / 실기 확인
 - 2026-12-13 — PDF 리더 배너 문구 '브라우저에서 홈 화면에 추가', 홈 화면 앱에서 누르면 기본 브라우저로 열기(iOS는 x-safari-, Android는 intent) / 실기 확인
 - 2026-12-13 — REST TIME 배지를 HOLD TIME(FOD 줄) 바로 아래로 이동, HOLD 없으면 기존 2ND 줄 / 실기 확인
 - 2026-12-13 — 배지 글자 9→8, 모두 일반체(웹 Helvetica·캔버스 400, iOS systemFont) / 실기 확인
