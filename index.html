@@ -29,7 +29,7 @@
 
     <a class="pwa-banner" href="https://outinletter.github.io/pdfreader/" target="_blank" rel="noopener">
       <img src="app-icons/pdfreader.png" alt="" width="48" height="48" decoding="async">
-      <span class="pwa-banner-text"><strong>PDF 리더 · 주석과 북마크까지</strong><span>웹페이지를 홈 화면에 저장하여 문서 앱처럼 사용하세요.</span><small>Safari 공유 버튼 → 홈 화면에 추가</small></span>
+      <span class="pwa-banner-text"><strong>PDF 리더 · 주석과 북마크까지</strong><span>웹페이지를 홈 화면에 저장하여 문서 앱처럼 사용하세요.</span><small>브라우저에서 홈 화면에 추가</small></span>
       <span class="pwa-banner-cta">열기</span>
     </a>
 
@@ -253,6 +253,22 @@
         closeButton.addEventListener('click', close);
         modal.addEventListener('click', event => { if (event.target === modal) close(); });
         document.addEventListener('keydown', event => { if (event.key === 'Escape' && !modal.hidden) close(); });
+      })();
+      // 홈 화면 앱(standalone)에서는 배너 링크가 앱 안 브라우저로 열리므로 기본 브라우저로 넘긴다
+      (() => {
+        const banner = document.querySelector('.pwa-banner');
+        const standalone = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
+        if (!banner || !standalone) return;
+        banner.addEventListener('click', event => {
+          const url = new URL(banner.href);
+          if (/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent) && 'ontouchend' in document) {
+            event.preventDefault();
+            location.href = 'x-safari-' + url.href;
+          } else if (/Android/.test(navigator.userAgent)) {
+            event.preventDefault();
+            location.href = `intent://${url.host}${url.pathname}#Intent;scheme=https;end`;
+          }
+        });
       })();
       if ('serviceWorker' in navigator && location.protocol !== 'file:') {
         window.addEventListener('load', async () => {
