@@ -332,7 +332,6 @@ body{
 .dl-btn.active:hover{filter:brightness(1.05);transform:translateY(-1px); box-shadow: 0 4px 12px rgba(147, 197, 253, 0.4);}
 .processed-document-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; width: 100%; }
 .processed-document-actions .action-btn { width: 100%; min-width: 0; padding: 12px 6px; font-size: 12px; }
-.processed-document-actions a.action-btn { box-sizing: border-box; background: #e2e8f0; color: #0f172a; text-decoration: none; cursor: pointer; }
 #pdfOpenMessage { margin: 6px 0 0; }
 
 .status-bar{

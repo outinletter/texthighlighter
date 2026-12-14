@@ -28,6 +28,7 @@ _최초 생성: 2026-11-26 (자동 수집 정보 기반)_
 
 ## 최근 세션 로그
 <!-- 최신이 위로. 형식: YYYY-MM-DD — 한 일 / 남은 일 -->
+- 2026-12-15 — 5번 카드의 PDF READER·SAVE/SHARE 버튼을 예전 PDF 리더 배너 모양으로 교체(1안 문구: PDF 리더에서 보기 / 하이라이트한 문서가 바로 열려요. 홈 화면에 추가하면 앱처럼 쓸 수 있어요. / 브라우저 공유 → 홈 화면에 추가). 누르면 하이라이트 문서 열림 유지. 저장은 RUN 버튼 자리의 SAVE / SHARE PDF / 실기 확인
 - 2026-12-15 — PDF READER 버튼: 처리 완료(또는 복원) 때 결과 PDF를 같은 도메인 PDF 리더 보관함(IndexedDB 'pdfreader')에 넣고, 누르면 localStorage.openTabs에 넣어 PDF 리더가 그 문서를 열린 탭으로 시작. outinletter.github.io에서만 동작(pages.dev는 다른 도메인) / 실기 확인, PDF 리더 저장 구조 바뀌면 같이 수정
 - 2026-12-15 — 상단 PDF 리더 배너(및 standalone 전환 스크립트) 삭제, 5번 PROCESSED DOCUMENT 카드의 OPEN PROCESSED PDF 버튼을 PDF 리더 링크(새 탭)로 대체 / 실기 확인
 - 2026-12-15 — RUN ENGINE 처리 완료 후 저장 팝업(savePromptModal) 자동 표시 제거. iOS는 원래 팝업 없음 / 실기 확인

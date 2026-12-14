@@ -2719,9 +2719,9 @@ async function runHL(){
       pendingProcessedPdfName = lastProcessedPdfName;
       deliverProcessedPdfToViewer();
     } else if (lastProcessedPdfName) {
-      document.getElementById('pdfOpenMessage').textContent = 'Tap PDF READER to open the highlighted document.';
+      document.getElementById('pdfOpenMessage').textContent = '';
     } else {
-      document.getElementById('pdfOpenMessage').textContent = 'Tap PDF READER to open the highlighted document.';
+      document.getElementById('pdfOpenMessage').textContent = '';
     }
 
   } catch(err) {
