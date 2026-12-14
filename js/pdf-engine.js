@@ -230,9 +230,9 @@ function firGreeting(firCode) {
   return [FIR_GREETING_KO[word] ? `${word} (${FIR_GREETING_KO[word]})` : word];
 }
 
-/** FIR entry badge label: just "HH:MMZ". */
+/** "FIR ENTRY HH:MMZ" label. */
 function firEntryLabel(time) {
-  return time;
+  return `FIR ENTRY ${time}`;
 }
 
 /** Draw one right-aligned badge line; renders via canvas when the text has Hangul or α. */
