@@ -261,6 +261,47 @@ function getAvailableProcessedPdf() {
   return null;
 }
 
+// PDF 리더(outinletter.github.io/pdfreader)는 같은 도메인이라 IndexedDB·localStorage를 함께 쓴다.
+// 처리된 문서를 PDF 리더 보관함에 넣어 두고, PDF READER를 누르면 그 문서가 열린 탭으로 시작하게 한다.
+const PDF_READER_SHARED = location.hostname === 'outinletter.github.io';
+let pdfReaderReadyId = '';
+function prepareForPdfReader() {
+  const processed = getAvailableProcessedPdf();
+  if (!PDF_READER_SHARED || !processed || !window.indexedDB) return;
+  const id = `${processed.name}|${processed.bytes.byteLength}|0`;
+  const request = indexedDB.open('pdfreader', 1);
+  request.onupgradeneeded = () => {
+    const db = request.result;
+    db.createObjectStore('files', { keyPath: 'id' });
+    db.createObjectStore('meta', { keyPath: 'id' });
+  };
+  request.onsuccess = () => {
+    const db = request.result;
+    const tx = db.transaction(['files', 'meta'], 'readwrite');
+    const file = new File([processed.bytes], processed.name, { type: 'application/pdf' });
+    tx.objectStore('files').put({ id, blob: file });
+    const metaStore = tx.objectStore('meta');
+    metaStore.get(id).onsuccess = event => {
+      if (!event.target.result) metaStore.put({ id, name: processed.name, size: file.size, opened: Date.now(), lastPage: 1, fit: 'width', scale: 1.2, rot: 0, annots: [], bms: [] });
+    };
+    tx.oncomplete = () => { pdfReaderReadyId = id; db.close(); };
+    tx.onerror = () => db.close();
+  };
+}
+window.prepareForPdfReader = prepareForPdfReader;
+
+function openInPdfReader() {
+  if (!pdfReaderReadyId) return;
+  try {
+    const state = JSON.parse(localStorage.openTabs || 'null') || {};
+    const ids = (state.ids || []).filter(id => id !== pdfReaderReadyId);
+    ids.push(pdfReaderReadyId);
+    localStorage.openTabs = JSON.stringify({ ids, active: pdfReaderReadyId });
+  } catch (error) {
+    console.warn('Could not hand the processed PDF to PDF Reader.', error);
+  }
+}
+
 async function restoreProcessedPdf() {
   try {
     const restoreRevision = processedPdfRevision;
@@ -272,6 +313,7 @@ async function restoreProcessedPdf() {
     card.style.display = 'flex';
     card.style.flexDirection = 'column';
     document.getElementById('pdfOpenMessage').textContent = 'Previous processed document restored.';
+    prepareForPdfReader();
   } catch (error) {
     console.warn('Could not restore the previous processed PDF.', error);
   }
@@ -393,6 +435,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initLibraries();
   window.addEventListener('message', handlePdfViewerMessage);
   document.getElementById('openProcessedPdfButton')?.addEventListener('click', openProcessedPdfInNewPage);
+  document.getElementById('pdfReaderLink')?.addEventListener('click', openInPdfReader);
   const settingsCard = document.getElementById('highlightSettingsHeading').closest('.card');
   const resizeTagBox = () => {
     document.getElementById('tagList').style.height = `${Math.ceil(settingsCard.getBoundingClientRect().height)}px`;

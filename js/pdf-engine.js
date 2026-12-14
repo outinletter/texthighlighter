@@ -2713,14 +2713,15 @@ async function runHL(){
     const previewCard = document.getElementById('previewCard');
     previewCard.style.display = 'flex';
     previewCard.style.flexDirection = 'column';
+    window.prepareForPdfReader?.();
     if (processedPdfViewerWindow && !processedPdfViewerWindow.closed) {
       pendingProcessedPdfBuffer = new Uint8Array(outBytes).slice().buffer;
       pendingProcessedPdfName = lastProcessedPdfName;
       deliverProcessedPdfToViewer();
     } else if (lastProcessedPdfName) {
-      document.getElementById('pdfOpenMessage').textContent = 'Tap SAVE / SHARE PDF, then open it in PDF Reader.';
+      document.getElementById('pdfOpenMessage').textContent = 'Tap PDF READER to open the highlighted document.';
     } else {
-      document.getElementById('pdfOpenMessage').textContent = 'Tap SAVE / SHARE PDF, then open it in PDF Reader.';
+      document.getElementById('pdfOpenMessage').textContent = 'Tap PDF READER to open the highlighted document.';
     }
 
   } catch(err) {

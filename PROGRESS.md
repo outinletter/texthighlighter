@@ -28,6 +28,7 @@ _최초 생성: 2026-11-26 (자동 수집 정보 기반)_
 
 ## 최근 세션 로그
 <!-- 최신이 위로. 형식: YYYY-MM-DD — 한 일 / 남은 일 -->
+- 2026-12-15 — PDF READER 버튼: 처리 완료(또는 복원) 때 결과 PDF를 같은 도메인 PDF 리더 보관함(IndexedDB 'pdfreader')에 넣고, 누르면 localStorage.openTabs에 넣어 PDF 리더가 그 문서를 열린 탭으로 시작. outinletter.github.io에서만 동작(pages.dev는 다른 도메인) / 실기 확인, PDF 리더 저장 구조 바뀌면 같이 수정
 - 2026-12-15 — 상단 PDF 리더 배너(및 standalone 전환 스크립트) 삭제, 5번 PROCESSED DOCUMENT 카드의 OPEN PROCESSED PDF 버튼을 PDF 리더 링크(새 탭)로 대체 / 실기 확인
 - 2026-12-15 — RUN ENGINE 처리 완료 후 저장 팝업(savePromptModal) 자동 표시 제거. iOS는 원래 팝업 없음 / 실기 확인
 - 2026-12-15 — 화면 하단 앱 목록(More apps) 삭제. 상단 아이콘 3개는 유지 / 실기 확인
