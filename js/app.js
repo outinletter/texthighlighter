@@ -316,7 +316,8 @@ async function openPdfReaderInApp(event) {
   const close = document.createElement('button');
   close.type = 'button';
   close.className = 'pdf-reader-close';
-  close.textContent = '닫기';
+  close.textContent = '✕';
+  close.setAttribute('aria-label', '닫기');
   const frame = document.createElement('iframe');
   frame.src = 'https://outinletter.github.io/pdfreader/';
   frame.title = 'PDF 리더';
