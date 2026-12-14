@@ -28,8 +28,9 @@ _최초 생성: 2026-11-26 (자동 수집 정보 기반)_
 
 ## 최근 세션 로그
 <!-- 최신이 위로. 형식: YYYY-MM-DD — 한 일 / 남은 일 -->
-- 2026-12-15 — RUN ENGINE 처리 완료 후 저장 팝업(savePromptModal) 자동 표시 제거. iOS는 원래 팝업 없음 / 푸시 대기
-- 2026-12-15 — 화면 하단 앱 목록(More apps) 삭제. 상단 아이콘 3개는 유지 / 푸시 대기
+- 2026-12-15 — 상단 PDF 리더 배너(및 standalone 전환 스크립트) 삭제, 5번 PROCESSED DOCUMENT 카드의 OPEN PROCESSED PDF 버튼을 PDF 리더 링크(새 탭)로 대체 / 실기 확인
+- 2026-12-15 — RUN ENGINE 처리 완료 후 저장 팝업(savePromptModal) 자동 표시 제거. iOS는 원래 팝업 없음 / 실기 확인
+- 2026-12-15 — 화면 하단 앱 목록(More apps) 삭제. 상단 아이콘 3개는 유지 / 실기 확인
 - 2026-12-14 — FIR 배지는 'FIR ENTRY HH:MMZ'로(α+만 삭제) 웹·iOS / 실기 확인
 - 2026-12-14 — 날씨 섹션 출발·도착 공항 배지: 공항 역할(DEP/DEST, NOTAM 1 태그 포함) 기준으로 CFP ETD/ETA 시간 사용. FIR ENTRY α+ 글자 삭제해 시간만(Helvetica로 통일) 웹·iOS / 실기 확인
 - 2026-12-13 — 배지 글꼴 통일: 캔버스로 그리는 배지(FIR ENTRY α 등)도 공항 이름 배지와 같은 Helvetica 일반체로, 한글만 한글 글꼴로 대체 / 실기 확인

@@ -2718,9 +2718,9 @@ async function runHL(){
       pendingProcessedPdfName = lastProcessedPdfName;
       deliverProcessedPdfToViewer();
     } else if (lastProcessedPdfName) {
-      document.getElementById('pdfOpenMessage').textContent = 'Tap OPEN PROCESSED PDF to view the result in a new tab.';
+      document.getElementById('pdfOpenMessage').textContent = 'Tap SAVE / SHARE PDF, then open it in PDF Reader.';
     } else {
-      document.getElementById('pdfOpenMessage').textContent = 'Tap OPEN PROCESSED PDF to view the result in a new tab.';
+      document.getElementById('pdfOpenMessage').textContent = 'Tap SAVE / SHARE PDF, then open it in PDF Reader.';
     }
 
   } catch(err) {

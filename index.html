@@ -8,7 +8,7 @@
   <link rel="icon" type="image/png" href="notamhighlighter.png">
   <link rel="apple-touch-icon" href="notamhighlighter.png">
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="stylesheet" href="css/style.css?v=92">
+  <link rel="stylesheet" href="css/style.css?v=93">
 </head>
 <body>
 
@@ -26,12 +26,6 @@
 
 <div class="body">
   <div class="app">
-
-    <a class="pwa-banner" href="https://outinletter.github.io/pdfreader/" target="_blank" rel="noopener">
-      <img src="app-icons/pdfreader.png" alt="" width="48" height="48" decoding="async">
-      <span class="pwa-banner-text"><strong>PDF 리더 · 주석과 북마크까지</strong><span>웹페이지를 홈 화면에 저장하여 문서 앱처럼 사용하세요.</span><small>브라우저에서 홈 화면에 추가</small></span>
-      <span class="pwa-banner-cta">열기</span>
-    </a>
 
     <nav class="app-showcase app-showcase-top" aria-label="Apps for pilots">
       <a href="https://outinletter.github.io/skyatlas-web/" data-app-id="6843771385" data-category="Navigation" data-desc="FIR/UIR 경계와 코드를 담은 조종사·항공 애호가용 세계 지도 레퍼런스" target="_blank" rel="noopener" aria-label="SkyAtlas Web" title="SkyAtlas Web"><img src="app-icons/6843771385.jpg" alt="" width="40" height="40" loading="lazy" decoding="async"><span>SkyAtlas Web</span></a>
@@ -136,10 +130,10 @@
     <div class="card" id="previewCard" style="display:none">
       <div class="card-title">5. PROCESSED DOCUMENT</div>
       <p style="font-size:11px;color:#94a3b8;margin:12px 0">
-        The processed PDF opens in a new browser tab. If your browser blocks it, use the button below.
+        Save the processed PDF, then open it in PDF Reader.
       </p>
       <div class="processed-document-actions">
-        <button type="button" id="openProcessedPdfButton" class="action-btn">OPEN PROCESSED PDF</button>
+        <a id="pdfReaderLink" class="action-btn" href="https://outinletter.github.io/pdfreader/" target="_blank" rel="noopener">PDF READER</a>
         <button class="action-btn dl-btn active" onclick="dlPDF()">SAVE / SHARE PDF</button>
       </div>
       <p id="pdfOpenMessage" class="pdf-viewer-message" role="status"></p>
@@ -200,10 +194,10 @@
 <script src="js/flight-notam.js?v=73"></script>
 <script src="js/flight-eet.js?v=73"></script>  
 <script src="js/processed-pdf-store.js?v=3"></script>
-<script src="js/pdf-engine.js?v=100"></script>
+<script src="js/pdf-engine.js?v=101"></script>
 <script src="vendor/pdf.min.js"></script>
 <script src="vendor/pdf-lib.min.js"></script>
-    <script src="js/app.js?v=78"></script>
+    <script src="js/app.js?v=79"></script>
     <script>
       (() => {
         const modal = document.getElementById('appInfoModal');
@@ -236,19 +230,6 @@
         closeButton.addEventListener('click', close);
         modal.addEventListener('click', event => { if (event.target === modal) close(); });
         document.addEventListener('keydown', event => { if (event.key === 'Escape' && !modal.hidden) close(); });
-      })();
-      // 홈 화면 앱(standalone) Android에서는 배너 링크를 기본 브라우저로 넘긴다. iOS는 x-safari- 주소를 열지 못해 일반 링크(target=_blank)로 둔다
-      (() => {
-        const banner = document.querySelector('.pwa-banner');
-        const standalone = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
-        if (!banner || !standalone) return;
-        banner.addEventListener('click', event => {
-          const url = new URL(banner.href);
-          if (/Android/.test(navigator.userAgent)) {
-            event.preventDefault();
-            location.href = `intent://${url.host}${url.pathname}#Intent;scheme=https;end`;
-          }
-        });
       })();
       if ('serviceWorker' in navigator && location.protocol !== 'file:') {
         window.addEventListener('load', async () => {

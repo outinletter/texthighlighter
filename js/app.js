@@ -392,7 +392,7 @@ document.addEventListener('DOMContentLoaded', () => {
   restoreProcessedPdf();
   initLibraries();
   window.addEventListener('message', handlePdfViewerMessage);
-  document.getElementById('openProcessedPdfButton').addEventListener('click', openProcessedPdfInNewPage);
+  document.getElementById('openProcessedPdfButton')?.addEventListener('click', openProcessedPdfInNewPage);
   const settingsCard = document.getElementById('highlightSettingsHeading').closest('.card');
   const resizeTagBox = () => {
     document.getElementById('tagList').style.height = `${Math.ceil(settingsCard.getBoundingClientRect().height)}px`;
