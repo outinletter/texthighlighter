@@ -265,9 +265,11 @@ function getAvailableProcessedPdf() {
 // 처리된 문서를 PDF 리더 보관함에 넣어 두고, PDF READER를 누르면 그 문서가 열린 탭으로 시작하게 한다.
 const PDF_READER_SHARED = location.hostname === 'outinletter.github.io';
 let pdfReaderReadyId = '';
+let pdfReaderSaving = Promise.resolve();
 function prepareForPdfReader() {
   const processed = getAvailableProcessedPdf();
   if (!PDF_READER_SHARED || !processed || !window.indexedDB) return;
+  pdfReaderSaving = new Promise(resolve => {
   const id = `${processed.name}|${processed.bytes.byteLength}|0`;
   const request = indexedDB.open('pdfreader', 1);
   request.onupgradeneeded = () => {
@@ -284,9 +286,11 @@ function prepareForPdfReader() {
     metaStore.get(id).onsuccess = event => {
       if (!event.target.result) metaStore.put({ id, name: processed.name, size: file.size, opened: Date.now(), lastPage: 1, fit: 'width', scale: 1.2, rot: 0, annots: [], bms: [] });
     };
-    tx.oncomplete = () => { pdfReaderReadyId = id; db.close(); };
-    tx.onerror = () => db.close();
+    tx.oncomplete = () => { pdfReaderReadyId = id; db.close(); resolve(); };
+    tx.onerror = () => { db.close(); resolve(); };
   };
+  request.onerror = () => resolve();
+  });
 }
 window.prepareForPdfReader = prepareForPdfReader;
 
@@ -300,6 +304,26 @@ function openInPdfReader() {
   } catch (error) {
     console.warn('Could not hand the processed PDF to PDF Reader.', error);
   }
+}
+
+async function openPdfReaderInApp(event) {
+  if (!PDF_READER_SHARED) return;
+  event.preventDefault();
+  await pdfReaderSaving;
+  openInPdfReader();
+  const overlay = document.createElement('div');
+  overlay.className = 'pdf-reader-overlay';
+  const close = document.createElement('button');
+  close.type = 'button';
+  close.className = 'pdf-reader-close';
+  close.textContent = '닫기';
+  const frame = document.createElement('iframe');
+  frame.src = 'https://outinletter.github.io/pdfreader/';
+  frame.title = 'PDF 리더';
+  close.addEventListener('click', () => { overlay.remove(); document.body.style.overflow = ''; });
+  overlay.append(close, frame);
+  document.body.append(overlay);
+  document.body.style.overflow = 'hidden';
 }
 
 async function restoreProcessedPdf() {
@@ -435,7 +459,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initLibraries();
   window.addEventListener('message', handlePdfViewerMessage);
   document.getElementById('openProcessedPdfButton')?.addEventListener('click', openProcessedPdfInNewPage);
-  document.getElementById('pdfReaderLink')?.addEventListener('click', openInPdfReader);
+  document.getElementById('pdfReaderLink')?.addEventListener('click', openPdfReaderInApp);
   const settingsCard = document.getElementById('highlightSettingsHeading').closest('.card');
   const resizeTagBox = () => {
     document.getElementById('tagList').style.height = `${Math.ceil(settingsCard.getBoundingClientRect().height)}px`;

@@ -869,6 +869,9 @@ body.pdf-viewer-page { position: fixed; inset: 0; width: 100%; overflow: hidden;
 .pwa-banner { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border: 1px solid #2563eb; border-radius: 14px; background: #111c33; color: #e2e8f0; text-decoration: none; -webkit-tap-highlight-color: transparent; }
 .pwa-banner:hover, .pwa-banner:active { background: #16264a; }
 .pwa-banner:focus-visible { outline: 2px solid #7dd3fc; outline-offset: 2px; }
+.pdf-reader-overlay { position: fixed; inset: 0; z-index: 10000; display: flex; flex-direction: column; background: #1c1c1e; }
+.pdf-reader-close { flex: none; align-self: flex-end; margin: calc(env(safe-area-inset-top) + 6px) 12px 6px; padding: 8px 16px; border: 0; border-radius: 8px; background: #2563eb; color: #fff; font-size: 14px; cursor: pointer; }
+.pdf-reader-overlay iframe { flex: 1; width: 100%; border: 0; }
 .pwa-banner img { flex: 0 0 auto; width: 48px; height: 48px; border-radius: 22.37%; }
 .pwa-banner-text { display: flex; flex: 1; min-width: 0; flex-direction: column; gap: 3px; word-break: keep-all; }
 .pwa-banner-text strong { font-size: 14px; }
