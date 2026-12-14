@@ -28,6 +28,7 @@ _최초 생성: 2026-11-26 (자동 수집 정보 기반)_
 
 ## 최근 세션 로그
 <!-- 최신이 위로. 형식: YYYY-MM-DD — 한 일 / 남은 일 -->
+- 2026-12-14 — 날씨 섹션 출발·도착 공항 배지: 공항 역할(DEP/DEST, NOTAM 1 태그 포함) 기준으로 CFP ETD/ETA 시간 사용. FIR ENTRY α+ 글자 삭제해 시간만(Helvetica로 통일) 웹·iOS / 실기 확인
 - 2026-12-13 — 배지 글꼴 통일: 캔버스로 그리는 배지(FIR ENTRY α 등)도 공항 이름 배지와 같은 Helvetica 일반체로, 한글만 한글 글꼴로 대체 / 실기 확인
 - 2026-12-13 — PDF 리더 배너: iOS 홈 화면 앱에서 x-safari- 주소가 '유효하지 않은 주소'로 떠서 iOS 분기 제거, 일반 링크(target=_blank)로 열기. Android intent는 유지 / 실기 확인
 - 2026-12-13 — 상단 SkyAtlas Pilot 아이콘을 'SkyAtlas Web'으로 바꾸고 링크를 웹 버전(outinletter.github.io/skyatlas-web/)으로, 새 창(target=_blank)에서 열기 / 실기 확인

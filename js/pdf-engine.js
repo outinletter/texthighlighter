@@ -230,9 +230,9 @@ function firGreeting(firCode) {
   return [FIR_GREETING_KO[word] ? `${word} (${FIR_GREETING_KO[word]})` : word];
 }
 
-/** "FIR ENTRY α+HH:MMZ" label (α = alpha margin instead of "~"). */
+/** FIR entry badge label: just "HH:MMZ". */
 function firEntryLabel(time) {
-  return `FIR ENTRY α+${time}`;
+  return time;
 }
 
 /** Draw one right-aligned badge line; renders via canvas when the text has Hangul or α. */
@@ -2454,20 +2454,21 @@ async function runHL(){
           const airportMatch = (tafMatch ? tafMatch[1] : directMatch ? directMatch[1] : '').toUpperCase();
           if (!airportMatch) continue;
 
-          let timeText = directMatch ? `${airportMatch} ${directMatch[2]}Z` : null;
-          if (depCode && airportMatch === depCode && extractedEtd) timeText = extractedEtd;
-          else if (arrCode && airportMatch === arrCode && extractedEta) timeText = extractedEta;
-          else if (!timeText && wptTimeMap.has(airportMatch)) {
-            const wptTime = wptTimeMap.get(airportMatch);
-            timeText = `${airportMatch} ${wptTime.replace('.', '')}Z`;
-          }
-          if (!timeText) timeText = `${airportMatch} TIME N/A`;
           const roles = new Set();
           if (airportMatch === depCode) roles.add('DEP');
           if (airportMatch === arrCode) roles.add('DEST');
           for (const entry of [...notam1SubAirports, ...notam2SubAirports]) {
             if (entry.code === airportMatch) roles.add(entry.tag);
           }
+          // 출발·도착 공항은 CFP의 ETD/ETA 시간을 쓴다 (TAF 발행 시간 대신)
+          let timeText = directMatch ? `${airportMatch} ${directMatch[2]}Z` : null;
+          if (roles.has('DEP') && extractedEtd) timeText = extractedEtd;
+          else if (roles.has('DEST') && extractedEta) timeText = extractedEta;
+          else if (!timeText && wptTimeMap.has(airportMatch)) {
+            const wptTime = wptTimeMap.get(airportMatch);
+            timeText = `${airportMatch} ${wptTime.replace('.', '')}Z`;
+          }
+          if (!timeText) timeText = `${airportMatch} TIME N/A`;
           if (roles.size) timeText = `${[...roles].join('/')} ${timeText}`;
 
           let airportName = package2AirportNames.get(airportMatch) || fallbackWeatherAirportNames[airportMatch] || '';

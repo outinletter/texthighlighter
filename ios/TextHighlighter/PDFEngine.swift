@@ -354,13 +354,13 @@ enum PDFEngine {
                    case let matches = firTimes.keys.filter({ $0.prefix(2) == airport.prefix(2) }), matches.count == 1,
                    let time = firTimes[matches[0]] {
                     badge("ERA " + name.trimmingCharacters(in: .whitespaces).uppercased(), line)
-                    badge("FIR ENTRY α+" + time, line)
+                    badge(time, line)
                 } else if let airport = FlightRules.capture(#"\[\s*(?:ERA|EDTO|REFILE|\d+\s*%\s*ERA)\s*\]\s*([A-Z]{3,4})\b"#, line.text),
                    let suitable = FlightRules.capture("\\b" + airport + #"\s+SUITABLE\s+FROM\s+(\d{4})\s+UTC\s*/\s*TO\s+(\d{4})\s+UTC"#, cfp),
                    let to = FlightRules.capture("\\b" + airport + #"\s+SUITABLE\s+FROM\s+\d{4}\s+UTC\s*/\s*TO\s+(\d{4})\s+UTC"#, cfp) { badge(airport + " From " + suitable + "Z To " + to + "Z", line) }
             }
             if let fir = FlightRules.capture(#"\[\s*FIR\s*\]\s*([A-Z]{3,5})\b"#, line.text), let time = firTimes[fir.uppercased()] {
-                badge("FIR ENTRY α+" + time, line)
+                badge(time, line)
                 for greeting in FlightRules.firGreeting(fir) { badge(greeting, line) }
             }
             if line.page == sectionStarts["CFP PLAN"], FlightRules.contains(#"\bETA\b"#, line.text),
@@ -392,7 +392,7 @@ enum PDFEngine {
                     guard let owner, let time = firTimes[owner.fir],
                           let title = inRegion.filter({ FlightRules.contains(#"\b[A-Z]\s*\d{4}\s*/\s*\d{2}\b"#, $0.element.text) })
                             .max(by: { $0.element.bounds.midY < $1.element.bounds.midY }) else { continue }
-                    badge("FIR ENTRY α+" + time, title.element)
+                    badge(time, title.element)
                 }
             }
         }
