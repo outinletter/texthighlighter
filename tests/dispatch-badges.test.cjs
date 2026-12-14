@@ -32,5 +32,5 @@ assert.equal(JSON.stringify(context.singleWaypointTimes('AT LEAST ONE', map, [],
 assert.equal(JSON.stringify(context.firGreeting('RJJJ')), JSON.stringify(['Konnichiwa (곤니치와)']));
 assert.equal(JSON.stringify(context.firGreeting('EDGG')), JSON.stringify(['Guten Tag (구텐 탁)']));
 for (const fir of ['KZNY', 'CZEG', 'EGTT', 'YMMM', 'NZZC', 'EISN']) assert.equal(JSON.stringify(context.firGreeting(fir)), JSON.stringify([]), fir);
-assert.equal(context.firEntryLabel('12:34Z'), '12:34Z');
+assert.equal(context.firEntryLabel('12:34Z'), 'FIR ENTRY 12:34Z');
 console.log('Dispatch badge checks passed');
