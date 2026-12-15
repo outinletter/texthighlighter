@@ -322,7 +322,9 @@ async function openPdfReaderInApp(event) {
   frame.src = 'https://outinletter.github.io/pdfreader/';
   frame.title = 'PDF 리더';
   close.addEventListener('click', () => { overlay.remove(); document.body.style.overflow = ''; });
-  overlay.append(close, frame);
+  const cap = document.createElement('div');
+  cap.className = 'pdf-reader-cap';
+  overlay.append(cap, close, frame);
   document.body.append(overlay);
   document.body.style.overflow = 'hidden';
 }
