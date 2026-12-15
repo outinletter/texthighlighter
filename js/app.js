@@ -321,12 +321,11 @@ async function openPdfReaderInApp(event) {
   const frame = document.createElement('iframe');
   frame.src = 'https://outinletter.github.io/pdfreader/';
   frame.title = 'PDF 리더';
-  close.addEventListener('click', () => { overlay.remove(); document.body.style.overflow = ''; });
-  const cap = document.createElement('div');
-  cap.className = 'pdf-reader-cap';
-  overlay.append(cap, close, frame);
+  close.addEventListener('click', () => { overlay.remove(); document.body.style.overflow = ''; document.documentElement.classList.remove('pdf-reader-open'); });
+  overlay.append(close, frame);
   document.body.append(overlay);
   document.body.style.overflow = 'hidden';
+  document.documentElement.classList.add('pdf-reader-open');
 }
 
 async function restoreProcessedPdf() {
