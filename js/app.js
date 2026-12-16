@@ -311,26 +311,9 @@ async function openPdfReaderInApp(event) {
   event.preventDefault();
   await pdfReaderSaving;
   openInPdfReader();
-  const scrollY = window.scrollY;
-  const overlay = document.createElement('div');
-  overlay.className = 'pdf-reader-overlay';
-  const close = document.createElement('button');
-  close.type = 'button';
-  close.className = 'pdf-reader-close';
-  close.textContent = '✕';
-  close.setAttribute('aria-label', '닫기');
-  const frame = document.createElement('iframe');
-  frame.src = 'https://outinletter.github.io/pdfreader/';
-  frame.title = 'PDF 리더';
-  close.addEventListener('click', () => { overlay.remove(); document.body.style.overflow = ''; document.documentElement.classList.remove('pdf-reader-open'); window.scrollTo(0, scrollY); });
-  // iOS는 맨 위에 불투명한 고정 띠가 없으면 위쪽 가장자리를 흐리게 처리한다.
-  const cap = document.createElement('div');
-  cap.className = 'pdf-reader-cap';
-  overlay.append(cap, close, frame);
-  document.body.append(overlay);
-  document.body.style.overflow = 'hidden';
-  document.documentElement.classList.add('pdf-reader-open');
-  window.scrollTo(0, 0);
+  // 겹쳐 띄우면 iPadOS가 위쪽을 흐리게 덮어서, PDF 리더 페이지로 직접 이동한다.
+  sessionStorage.fromHighlighter = '1';
+  location.assign('https://outinletter.github.io/pdfreader/');
 }
 
 async function restoreProcessedPdf() {
