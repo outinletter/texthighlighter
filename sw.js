@@ -1,9 +1,9 @@
-const CACHE_NAME = 'notam-highlighter-v130';
+const CACHE_NAME = 'notam-highlighter-v131';
 const ASSETS = [
   './', './index.html', './manifest.webmanifest', './notamhighlighter.png',
   './pdf-viewer.html', './pdf-viewer', './js/processed-pdf-store.js?v=3',
-  './js/pdf-viewer.js?v=13', './css/style.css?v=99',
-  './js/app.js?v=85', './js/pdf-engine.js?v=103',
+  './js/pdf-viewer.js?v=13', './css/style.css?v=100',
+  './js/app.js?v=86', './js/pdf-engine.js?v=103',
   './js/flight-parser.js', './js/flight-notam.js?v=73', './js/flight-eet.js?v=73',
   './vendor/pdf.min.js', './vendor/pdf.worker.min.js', './vendor/pdf-lib.min.js'
 ];
