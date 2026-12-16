@@ -322,7 +322,10 @@ async function openPdfReaderInApp(event) {
   frame.src = 'https://outinletter.github.io/pdfreader/';
   frame.title = 'PDF 리더';
   close.addEventListener('click', () => { overlay.remove(); document.body.style.overflow = ''; document.documentElement.classList.remove('pdf-reader-open'); });
-  overlay.append(close, frame);
+  // iOS는 맨 위에 불투명한 고정 띠가 없으면 위쪽 가장자리를 흐리게 처리한다.
+  const cap = document.createElement('div');
+  cap.className = 'pdf-reader-cap';
+  overlay.append(cap, close, frame);
   document.body.append(overlay);
   document.body.style.overflow = 'hidden';
   document.documentElement.classList.add('pdf-reader-open');
